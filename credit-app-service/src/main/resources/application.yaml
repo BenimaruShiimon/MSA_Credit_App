@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: credit-app-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/credit_app
+    username: credit_user
+    password: credit_pass
+    driver-class-name: org.postgresql.Driver
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+  properties:
+    allow.auto.create.topics: true
+    spring.json.add.type.headers: false
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+    show-sql: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    create-schemas: true
+server:
+  port: 8081
+  error:
+  include-message: always
+  include-binding-errors: always
+
