@@ -1,0 +1,38 @@
+### Создать новую заявку на кредит
+POST http://localhost:8081/api/loan-app
+Content-Type: application/json
+
+{
+  "amount": 50000.00,
+  "termMonths": 24,
+  "creditScore": 750,
+  "income": 5000.00,
+  "currentDebtLoad": 500.00
+}
+
+###
+
+### Создать заявку на кредит (второй пример)
+POST http://localhost:8081/api/loan-app
+Content-Type: application/json
+
+{
+  "amount": 100000.00,
+  "termMonths": 60,
+  "creditScore": 680,
+  "income": 8000.00,
+  "currentDebtLoad": 1000.00
+}
+
+###
+
+### Получить статус заявки на кредит по ID
+GET http://localhost:8081/api/loan-app/7
+Content-Type: application/json
+
+###
+
+### Получить статус заявки (второй пример)
+GET http://localhost:8081/api/loan-app/6
+Content-Type: application/json
+
